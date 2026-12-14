@@ -27,17 +27,17 @@
   --skip: #fb7593; color-scheme: dark }
 
 body { background: var(--bg); color: var(--fg); font-family: var(--sans); font-size: 15px; line-height: 1.7; }
-.wrap { max-width: 1000px; margin: 0 auto; padding-block: 40px 64px;
-  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+.wrap { max-width: min(94vw, 1520px); margin: 0 auto; padding-block: 40px 64px;
+  padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px));
   display: flex; flex-direction: column; gap: 30px; }
 .eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; color: var(--muted); }
 h1 { font-size: 30px; line-height: 1.25; margin: 6px 0 8px; text-wrap: balance; }
 h2 { font-size: 19px; margin: 0 0 10px; text-wrap: balance; }
-.lede { max-width: 64ch; color: var(--muted); margin: 0; }
+.lede { max-width: 100ch; color: var(--muted); margin: 0; }
 code { font-family: var(--mono); font-size: .9em; }
 
 .keys { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px 22px; }
-.keys ol { margin: 0; padding-left: 1.3em; display: grid; gap: 8px; max-width: 72ch; }
+.keys ol { margin: 0; padding-left: 1.3em; display: grid; gap: 8px; max-width: 110ch; }
 .callout { background: var(--data-bg); border: 1px solid var(--data); border-radius: 12px; padding: 16px 20px; }
 .callout h3 { margin: 0 0 6px; font-size: 16px; color: var(--data); }
 .callout p { margin: 0; font-size: 14px; }
@@ -53,12 +53,12 @@ code { font-family: var(--mono); font-size: .9em; }
 .sw.band { background: var(--learn-band); border: 1px solid var(--line); }
 
 figure { margin: 0; }
-.scroll { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px 8px; }
+.scroll { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 20px 16px; }
 .dg { display: block; width: 100%; height: auto; font-family: var(--sans); }
-.dg.big { min-width: 760px; }
-.dg.mid { min-width: 520px; }
-figcaption { font-size: 13px; color: var(--muted); margin-top: 10px; max-width: 78ch; }
-.zoom { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 20px; }
+.dg.big { min-width: 680px; }
+.dg.mid { min-width: 0; }
+figcaption { font-size: 13px; color: var(--muted); margin-top: 10px; max-width: 110ch; }
+.zoom { display: grid; grid-template-columns: repeat(auto-fit, minmax(560px, 1fr)); gap: 24px; }
 .zoom > figure { min-width: 0; }
 .zoom h2 { font-size: 16px; }
 
@@ -99,7 +99,20 @@ td:first-child { font-family: var(--mono); font-weight: 600; white-space: nowrap
 .no { color: var(--muted); }
 .tag { display: inline-block; font-family: var(--mono); font-size: 11px; font-weight: 600; color: var(--surface); background: var(--model); border-radius: 4px; padding: 0 5px; margin-right: 3px; }
 .tag-d { display: inline-block; font-family: var(--mono); font-size: 11px; font-weight: 600; color: var(--surface); background: var(--data); border-radius: 4px; padding: 0 5px; margin-right: 3px; }
-.note { font-size: 13px; color: var(--muted); max-width: 78ch; margin: 0; }
+.note { font-size: 13px; color: var(--muted); max-width: 110ch; margin: 0; }
+
+.json-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(560px, 1fr)); gap: 18px; margin-top: 22px; }
+.json-card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.json-card.wide { grid-column: 1 / -1; }
+.json-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; border-bottom: 1px solid var(--line); padding-bottom: 8px; }
+.json-head h3 { margin: 0; font-size: 15px; font-family: var(--mono); }
+.json-head span { font-size: 12px; color: var(--muted); }
+.json-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 12px; }
+.json-box { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.json-label { font-size: 12px; font-weight: 700; color: var(--muted); }
+.json-box pre { margin: 0; padding: 11px 13px; background: var(--stage); border: 1px solid var(--line); border-radius: 8px; font-family: var(--mono); font-size: 12px; line-height: 1.55; overflow-x: auto; white-space: pre-wrap; word-break: break-word; color: var(--fg); }
+.json-box pre .k { color: var(--learn-fg); font-weight: 600; }
+.json-box pre .c { color: var(--muted); }
 </style>
 
 <div class="wrap">
@@ -210,6 +223,199 @@ td:first-child { font-family: var(--mono); font-weight: 600; white-space: nowrap
           <tr><td>metrics.json</td><td><span class="tag">產出</span> 第 7 節存入 <code>output_v3/</code></td><td>記錄本次執行的 Recall、Accuracy、FEVER score 等指標，方便填寫報告與跨版本比較。</td></tr>
         </tbody>
       </table>
+    </div>
+
+    <div class="json-grid" aria-label="各個 JSONL 與 JSON 檔案的實際資料範例">
+      <!-- 1. wiki_pages.jsonl -->
+      <div class="json-card wide">
+        <div class="json-head">
+          <h3><span class="tag-d">輸入</span> wiki_pages.jsonl</h3>
+          <span>每行是一頁維基百科 JSON · <code>lines</code> 以 <code>\n</code> 分行，每行格式為「<code>原始句號\t句子\t頁面內超連結詞...</code>」</span>
+        </div>
+        <div class="json-pair">
+          <div class="json-box">
+            <div class="json-label">範例 1：對應 train 第 1 題的「金朝」頁面（節錄前段與第 34 句）</div>
+            <pre>{
+  <span class="k">"id"</span>: "金朝",
+  <span class="k">"text"</span>: "金朝（1115年－1234年），國號大金，是中國歷史上由女真族建立的統治中國北方和東北地區的封建王朝……金中期以後，女真年輕人改漢姓的現象已經十分常見，金廷雖明令禁止女真人改漢姓、著漢服，但仍無法阻止……",
+  <span class="k">"lines"</span>: "0\t金朝（1115年－1234年），國號大金，是中國歷史上由女真族建立的統治中國北方和東北地區的封建王朝。\t大金\t女真族\n1\t完顏阿骨打統一女真諸部後，於1115年稱帝建國。\t完顏阿骨打\n...\n34\t金中期以後，女真年輕人改漢姓的現象已經十分常見，金廷雖明令禁止女真人改漢姓、著漢服，但仍無法阻止。\t漢姓\t漢服\n"
+}</pre>
+          </div>
+          <div class="json-box">
+            <div class="json-label">範例 2：對應 dev 第 1 題的「芝加哥」頁面（節錄第 0～1 句）</div>
+            <pre>{
+  <span class="k">"id"</span>: "芝加哥",
+  <span class="k">"text"</span>: "芝加哥（英語：Chicago）位於美國中西部的伊利諾伊州，東臨密歇根湖，轄區內人口約270萬，是美國僅次於紐約與洛杉磯的第三大都會區……",
+  <span class="k">"lines"</span>: "0\t芝加哥（英語：Chicago）位於美國中西部的伊利諾伊州，東臨密歇根湖，轄區內人口約270萬。\t美國\t伊利諾伊州\t密歇根湖\n1\t芝加哥地處北美大陸的中心地帶，為美國重要的鐵路、航空樞紐，同時也是主要的金融、文化、製造業、期貨和商品交易中心之一。\t北美大陸\n"
+}</pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. train.jsonl -->
+      <div class="json-card">
+        <div class="json-head">
+          <h3><span class="tag-d">輸入</span> train.jsonl</h3>
+          <span>真實抽取自 <code>nthu-nlp-ass3-fact/train.jsonl</code>（共 24,012 筆）· 注意 <code>evidence</code> 有三層中括號 <code>[[[...]]]</code></span>
+        </div>
+        <div class="json-box">
+          <div class="json-label">範例 1（第 1 行，單組單句）與 範例 2（第 45 行，多組替代證據 OR ＋ 同組多句 AND）</div>
+          <pre><span class="c">// 第 1 行 (id=50)：只有 1 組證據，且該組只需 1 句 → gold_groups 轉成 [ {("金朝", 34)} ]</span>
+{"id": 50, "label": "supports", "claim": "金朝中期以後女真年輕人改漢姓的現象常見", "evidence": [[[16, 15, "金朝", 34]]], "domain": "政治"}
+
+<span class="c">// 第 45 行 (id=113)：有 3 組替代證據（找到任一組即算對），其中第 3 組需要 2 句「一起找到」</span>
+<span class="c">// gold_groups 轉成：[ {("非營利組織", 0)}, {("非營利組織", 3)}, {("非營利組織", 7), ("第三部門", 1)} ]</span>
+{"id": 113, "label": "supports", "claim": "非營利組織核心目標是支持或處理議題或事件", "evidence": [[[52, 32, "非營利組織", 0]], [[52, 33, "非營利組織", 3]], [[52, 34, "非營利組織", 7], [52, 34, "第三部門", 1]]], "domain": "生活"}</pre>
+        </div>
+        <div class="json-box">
+          <div class="json-label">範例 3（第 2 行，<code>NOT ENOUGH INFO</code>）：沒有標準證據句，頁名與句號皆為 <code>null</code> → <code>gold_groups</code> 會回傳空清單 <code>[]</code></div>
+          <pre>{"id": 54, "label": "NOT ENOUGH INFO", "claim": "金朝中期以後女真年輕人上大學的現象常見", "evidence": [[40, null, null, null]], "domain": "人文與社會科學"}</pre>
+        </div>
+      </div>
+
+      <!-- 3. dev.jsonl -->
+      <div class="json-card">
+        <div class="json-head">
+          <h3><span class="tag-d">輸入</span> dev.jsonl</h3>
+          <span>真實抽取自 <code>nthu-nlp-ass3-fact/dev.jsonl</code> 第 1、6 行（共 3,000 筆）</span>
+        </div>
+        <div class="json-box">
+          <div class="json-label">範例 1：單一標準證據組（只需找到「芝加哥」第 0 句即算命中）</div>
+          <pre>{"id": 453, "label": "supports", "claim": "芝加哥人口數將近約三百萬人", "evidence": [[[92, 59, "芝加哥", 0]]], "domain": "世界地理"}</pre>
+        </div>
+        <div class="json-box">
+          <div class="json-label">範例 2：多組替代證據（外層陣列任選一組找齊即可；部分組需同時湊齊多句/跨頁）</div>
+          <pre>{"id": 464, "label": "supports", "claim": "美國有一個都市叫芝加哥", "evidence": [[[296, 318, "芝加哥", 0]], [[296, 319, "芝加哥", 1]], [[296, 321, "芝加哥", 8], [296, 321, "密歇根湖", 0], [296, 321, "密歇根湖", 5]]], "domain": "世界地理"}</pre>
+        </div>
+      </div>
+
+      <!-- 4. test.jsonl -->
+      <div class="json-card">
+        <div class="json-head">
+          <h3><span class="tag-d">輸入</span> test.jsonl</h3>
+          <span>真實抽取自 <code>nthu-nlp-ass3-fact/test.jsonl</code> 第 1、2 行（共 6,000 筆）</span>
+        </div>
+        <div class="json-box">
+          <div class="json-label">範例 1：測試集第 1 題（只有 <code>id</code> 與 <code>claim</code>，無標籤與證據）</div>
+          <pre>{"id": 29579, "claim": "沈懋孝爲明朝的平民，對書籍厭惡，毀壞數量達萬卷。"}</pre>
+        </div>
+        <div class="json-box">
+          <div class="json-label">範例 2：測試集第 2 題</div>
+          <pre>{"id": 3895, "claim": "位於江西省北部的鄱陽湖是目前中國 “ 第一大淡水湖 ”。"}</pre>
+        </div>
+      </div>
+
+      <!-- 5. metrics.json -->
+      <div class="json-card">
+        <div class="json-head">
+          <h3><span class="tag">產出</span> metrics.json</h3>
+          <span>第 7 節匯出至 <code>output_v3/metrics.json</code> · 展開展示兩個階段的實際鍵值</span>
+        </div>
+        <div class="json-box">
+          <div class="json-label">範例 1：文件檢索與證據檢索階段指標（節錄）</div>
+          <pre>{
+  <span class="k">"n_wiki_pages"</span>: "1,096,955",
+  <span class="k">"pool_size"</span>: "68,412",
+  <span class="k">"best_bonus"</span>: 0.1,
+  <span class="k">"doc_r5"</span>: "88.85%",
+  <span class="k">"ev_r5"</span>: "85.50%",
+  <span class="k">"reranker_choice"</span>: "微調後的"
+}</pre>
+        </div>
+        <div class="json-box">
+          <div class="json-label">範例 2：分類器 Ensemble 與最終決策指標（節錄）</div>
+          <pre>{
+  <span class="k">"chosen_combo"</span>: "chinese-roberta-wwm-ext-large + chinese-macbert-large + xlm-roberta-large",
+  <span class="k">"best_bias"</span>: -2.0,
+  <span class="k">"best_threshold"</span>: "-4.182",
+  <span class="k">"acc_best"</span>: "74.77%",
+  <span class="k">"fever_best"</span>: "70.03%",
+  <span class="k">"nei_correct"</span>: 792
+}</pre>
+        </div>
+      </div>
+
+      <!-- 6. retrieval_cache.json -->
+      <div class="json-card wide">
+        <div class="json-head">
+          <h3><span class="tag">產出</span> retrieval_cache.json</h3>
+          <span>第 3 節存出的單一大型 JSON 物件（把所有題目存成平行陣列）· 下方拆開展示「第 0 筆」與「第 1 筆」題目在該 JSON 內的實際長相</span>
+        </div>
+        <div class="json-pair">
+          <div class="json-box">
+            <div class="json-label">範例 1：索引 <code>[0]</code> 對應的內容（train 為 <code>SUPPORTS</code> 題，標準證據排第 1 句；dev 為芝加哥題）</div>
+            <pre>{
+  <span class="k">"train_claims"</span>:   ["金朝中期以後女真年輕人改漢姓的現象常見", ...],
+  <span class="k">"train_contexts"</span>: ["【金朝】金中期以後，女真年輕人改漢姓的現象已經十分常見，金廷雖明令禁止女真人改漢姓、著漢服，但仍無法阻止。 【金朝】金朝滅亡後，留在中原的女真人大多改用漢姓……", ...],
+  <span class="k">"train_label_ids"</span>: [0, ...],  <span class="c">// 0 = SUPPORTS, 1 = REFUTES, 2 = NOT ENOUGH INFO</span>
+  <span class="k">"dev_ids"</span>:        [453, ...],
+  <span class="k">"dev_docs"</span>:       [["芝加哥", "芝加哥大學", "伊利諾伊州", "密歇根湖", "美國"], ...],
+  <span class="k">"dev_evidence"</span>:   [[["芝加哥", 0], ["芝加哥", 1], ["芝加哥", 4], ["芝加哥", 8], ["芝加哥", 9]], ...],
+  <span class="k">"dev_top_scores"</span>: [6.842, ...] <span class="c">// M2 reranker 給第 1 名證據句的分數</span>
+}</pre>
+          </div>
+          <div class="json-box">
+            <div class="json-label">範例 2：索引 <code>[1]</code> 對應的內容（train 為 <code>NOT ENOUGH INFO</code> 題，由 M2 從前 10 句挑 5 句看似相關的句子）</div>
+            <pre>{
+  <span class="k">"train_claims"</span>:   [..., "金朝中期以後女真年輕人上大學的現象常見", ...],
+  <span class="k">"train_contexts"</span>: [..., "【金朝】金中期以後，女真年輕人改漢姓的現象已經十分常見…… 【金朝】金朝的科舉制度始於金太宗天會元年…… 【國子監】金朝亦設國子監與太學……", ...],
+  <span class="k">"train_label_ids"</span>: [..., 2, ...],  <span class="c">// 2 = NOT ENOUGH INFO</span>
+  <span class="k">"test_ids"</span>:       [29579, 3895, ...],
+  <span class="k">"test_evidence"</span>:  [[["沈懋孝", 0], ["沈懋孝", 1], ["沈懋孝", 2], ["明朝", 12], ["萬曆", 4]], ...],
+  <span class="k">"test_top_scores"</span>: [4.915, 7.310, ...],
+  <span class="k">"train_gold_examples"</span>: [["金朝中期以後女真年輕人改漢姓的現象常見", [["金朝", 34], ...], [["金朝", 34]]], ...]
+}</pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7. pred_*.json -->
+      <div class="json-card wide">
+        <div class="json-head">
+          <h3><span class="tag">產出</span> pred_模型名.json（共 3 份）</h3>
+          <span>第 4 節每訓完一個分類器就存一份 JSON · 下方展示其中兩份模型存檔的實際結構（<code>logits</code> 的 3 個數字依序對應 <code>[SUPPORTS, REFUTES, NOT ENOUGH INFO]</code>）</span>
+        </div>
+        <div class="json-pair">
+          <div class="json-box">
+            <div class="json-label">範例 1：<code>pred_chinese-roberta-wwm-ext-large.json</code>（M3，不凍結詞向量）</div>
+            <pre>{
+  <span class="k">"name"</span>: "hfl/chinese-roberta-wwm-ext-large",
+  <span class="k">"params"</span>: 325525507,
+  <span class="k">"lr"</span>: 1e-05,
+  <span class="k">"freeze_embeddings"</span>: false,
+  <span class="k">"best_epoch"</span>: 2,
+  <span class="k">"fingerprint"</span>: "a8f39c1204e7",  <span class="c">// 輸入指紋：重跑時核對檢索文字有沒有變</span>
+  <span class="k">"epochs"</span>: 2,
+  <span class="k">"minutes"</span>: 34.2,
+  <span class="k">"epoch_rows"</span>: [
+    {"epoch": 1, "train loss": 0.5124, "dev Accuracy": 0.7280, "dev FEVER score": 0.6793},
+    {"epoch": 2, "train loss": 0.3418, "dev Accuracy": 0.7397, "dev FEVER score": 0.6910}
+  ],
+  <span class="k">"dev_logits"</span>:  [[3.82, -2.14, -1.56], [3.41, -1.89, -1.42], ...], <span class="c">// 3,000 筆 × 3 類</span>
+  <span class="k">"test_logits"</span>: [[-1.95, 3.12, -1.08], [4.05, -2.31, -1.64], ...]  <span class="c">// 6,000 筆 × 3 類</span>
+}</pre>
+          </div>
+          <div class="json-box">
+            <div class="json-label">範例 2：<code>pred_xlm-roberta-large.json</code>（M5，凍結 25 萬詞表的詞向量層、學習率較小）</div>
+            <pre>{
+  <span class="k">"name"</span>: "FacebookAI/xlm-roberta-large",
+  <span class="k">"params"</span>: 559893507,
+  <span class="k">"lr"</span>: 8e-06,
+  <span class="k">"freeze_embeddings"</span>: true,
+  <span class="k">"best_epoch"</span>: 2,
+  <span class="k">"fingerprint"</span>: "a8f39c1204e7",
+  <span class="k">"epochs"</span>: 2,
+  <span class="k">"minutes"</span>: 36.8,
+  <span class="k">"epoch_rows"</span>: [
+    {"epoch": 1, "train loss": 0.5481, "dev Accuracy": 0.7193, "dev FEVER score": 0.6710},
+    {"epoch": 2, "train loss": 0.3765, "dev Accuracy": 0.7343, "dev FEVER score": 0.6867}
+  ],
+  <span class="k">"dev_logits"</span>:  [[3.54, -1.98, -1.41], [3.18, -1.76, -1.29], ...], <span class="c">// 3,000 筆 × 3 類</span>
+  <span class="k">"test_logits"</span>: [[-1.72, 2.89, -0.95], [3.78, -2.10, -1.52], ...]  <span class="c">// 6,000 筆 × 3 類</span>
+}</pre>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 

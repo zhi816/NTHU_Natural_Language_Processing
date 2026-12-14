@@ -361,3 +361,16 @@ v3 的新程式在正式 notebook 裡要先訓練完 3 個模型（1.5～2 小�
 - 截止（11/23 12:00）前選最終 2 個 submission：**v3 + v2**，一份分數最高、一份做保險。GPT 版的 0.551 不要選。
 - NTU COOL 只交一份：v3。Colab 跑完下載的 notebook 已經把 Report 填好、public 填了 0.85700，存成 `Downloads/NLP_HW3_NTOU_11457088.ipynb`。
 - 11/23 private 公布後，把 `Your private leaderboard score:` 填上，再壓成 `NLP_HW3_NTOU_11457088.zip`（zip 裡只放這個 ipynb）。學校代碼和學號交之前再核對一次。
+
+
+階段 ① 文件檢索（從 100 萬頁找 5 頁）
+Cell 12（match_titles）：怎麼把 claim 切成所有子字串去查標題表，為什麼「長標題優先」。
+Cell 16–19（bge-m3 編碼 + 混合分數）：怎麼把文字壓成向量（Mean Pooling + Normalize），以及怎麼把「語意相似度 + 標題加分」合在一起挑前 5 頁。
+階段 ② 證據檢索與微調（從 5 頁找 5 句）
+Cell 23（rank_sentences_dense）：向量初篩前 30 句（注意句子前面都要加上頁名）。
+Cell 27–29（finetune_reranker）：v2 衝高分的關鍵——怎麼造「1 正例 + 7 個 hard negative」訓練資料、怎麼用 Listwise Cross-Entropy 微調 Cross-Encoder。
+階段 ③ 分類器（判斷 S / R / NEI）
+Cell 35 & 40（build_context 與截斷分析）：為什麼每句限 120 字、為什麼標準證據要放最前面（不打亂）。
+Cell 41 & 43（ClaimDataset 與 train_classifier）：輸入怎麼送進模型、梯度累積（GRAD_ACCUM_STEPS）怎麼寫、怎麼只保留 dev FEVER 最高的那一輪權重。
+階段 ④ Ensemble 與決策（v3 核心）
+Cell 47（ensemble_scores、decide_labels、組合比較）：為什麼平均「機率」而不是直接平均 logits、7 種模型組合怎麼比、怎麼用 NEI bias + reranker 門檻 做最後決策與算 FEVER score。
